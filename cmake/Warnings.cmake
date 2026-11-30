@@ -8,14 +8,41 @@ function(polycpp_add_strict_warnings target)
       $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Wextra>
       $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Wpedantic>
       $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Wconversion>
+      $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Wsign-conversion>
       $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Wshadow>
       $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Wnon-virtual-dtor>
       $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Wold-style-cast>
+      $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Wcast-qual>
       $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Wcast-align>
       $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Wunused>
       $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Woverloaded-virtual>
       $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Wdouble-promotion>
+      $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Wnull-dereference>
+      $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Wmisleading-indentation>
+      $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Wimplicit-fallthrough>
+      $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Wswitch-enum>
+      $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Wshift-overflow>
+      $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Wshift-negative-value>
       $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Wformat=2>
+      $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Wformat-security>
+      $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Wstrict-aliasing>
+      $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-fstrict-aliasing>
+      $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Wstack-protector>
+      $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-fstack-protector-strong>
+      $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Wsuggest-override>
+      $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Wuninitialized>
+      $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Walloca>
+      $<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>:-Wvla>
+      $<$<COMPILE_LANG_AND_ID:CXX,GNU>:-Wduplicated-cond>
+      $<$<COMPILE_LANG_AND_ID:CXX,GNU>:-Wduplicated-branches>
+      $<$<COMPILE_LANG_AND_ID:CXX,GNU>:-Wlogical-op>
+      $<$<COMPILE_LANG_AND_ID:CXX,GNU>:-Wsuggest-final-types>
+      $<$<COMPILE_LANG_AND_ID:CXX,GNU>:-Wsuggest-final-methods>
+      $<$<COMPILE_LANG_AND_ID:CXX,GNU>:-Warith-conversion>
+      $<$<COMPILE_LANG_AND_ID:CXX,GNU>:-Wmaybe-uninitialized>
+      $<$<COMPILE_LANG_AND_ID:CXX,GNU>:-Wcast-align=strict>
+      $<$<COMPILE_LANG_AND_ID:CXX,GNU>:-Wshift-overflow=2>
+      $<$<COMPILE_LANG_AND_ID:CXX,GNU>:-Wstrict-aliasing=3>
       $<$<COMPILE_LANG_AND_ID:CXX,MSVC>:/W4>
       $<$<COMPILE_LANG_AND_ID:CXX,MSVC>:/permissive->
       $<$<AND:$<BOOL:${POLYCPP_WARNINGS_AS_ERRORS}>,$<COMPILE_LANG_AND_ID:CXX,GNU,Clang,AppleClang>>:-Werror>

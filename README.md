@@ -43,7 +43,7 @@ to wire it into the root orchestrator and CPack metadata consistently.
 | Platform | Environment |
 | --- | --- |
 | Linux | Ubuntu 22.04+, gcc >=11, clang >=15 |
-| macOS | 14, AppleClang >=15 |
+| macOS | 15, AppleClang >=15 |
 | Windows | Server 2022, MSVC 2022 |
 
 ## Architecture
@@ -71,6 +71,27 @@ cmake -S . -B build/Release -G Ninja \
 	-DCMAKE_TOOLCHAIN_FILE=build/Release/generators/conan_toolchain.cmake
 cmake --build build/Release
 ```
+
+## Warning + clang-tidy policy
+
+Strict warnings are applied per target by `cmake/Warnings.cmake`.
+The warning set is compiler-partitioned: common GNU/Clang/AppleClang flags are
+always enabled, while GCC-only diagnostics (for example
+`-Wduplicated-cond`, `-Wlogical-op`, `-Wsuggest-final-types`) are guarded with
+GNU-only generator expressions so the clang `-Werror` gate stays green.
+
+`POLYCPP_WARNINGS_AS_ERRORS=ON` promotes warnings to errors (`-Werror`/`/WX`)
+for CI-parity builds.
+
+clang-tidy is opt-in (`POLYCPP_ENABLE_CLANG_TIDY=ON`) and is attached per
+target via `CXX_CLANG_TIDY` with `--config-file=${CMAKE_SOURCE_DIR}/.clang-tidy`.
+
+## Debug sanitizer default
+
+Sanitizers remain option-driven (`POLYCPP_ENABLE_ASAN`, `POLYCPP_ENABLE_UBSAN`,
+`POLYCPP_ENABLE_TSAN`). For single-config Debug builds, ASan+UBSan are enabled
+by default when all sanitizer options are OFF and TSan is OFF. ASan and TSan
+remain mutually exclusive.
 
 For CI-strict local verification, configure with clang and warnings-as-errors:
 

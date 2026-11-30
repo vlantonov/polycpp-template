@@ -7,6 +7,28 @@ Conan-generated preset names can vary by environment and generator (for
 example, `conan-relwithdebinfo` vs `conan-default`), so this doc uses explicit
 `-DCMAKE_TOOLCHAIN_FILE=...` configure commands.
 
+Sanitizer wiring is option-driven (`POLYCPP_ENABLE_ASAN`,
+`POLYCPP_ENABLE_UBSAN`, `POLYCPP_ENABLE_TSAN`) and applied per target through
+`polycpp_apply_sanitizers`. For single-config Debug builds, the template
+auto-enables ASan+UBSan by default when TSan is OFF and no sanitizer option is
+already ON.
+
+## Debug default behavior
+
+Single-config Debug configure runs default to ASan+UBSan unless TSan is
+enabled. Example:
+
+```bash
+mkdir -p build && cd build
+conan install .. --build=missing -pr:b=default -s build_type=Debug
+cd ..
+cmake -S . -B build/Debug -G Ninja \
+	-DCMAKE_TOOLCHAIN_FILE=build/Debug/generators/conan_toolchain.cmake \
+	-DCMAKE_BUILD_TYPE=Debug
+cmake --build build/Debug
+ctest --test-dir build/Debug --output-on-failure
+```
+
 ## Local invocation
 
 AddressSanitizer (ASan):

@@ -3,7 +3,7 @@
 # Dependency update configuration for polycpp-template.
 #
 # Ecosystems tracked:
-#   github-actions — all five CI workflow files under .github/workflows/
+#   github-actions — all .github/workflows/*.yml workflow files
 #   docker         — Dockerfile.dev (ubuntu:24.04 base image)
 #
 # Not tracked (no native Dependabot support):
@@ -20,6 +20,8 @@ version: 2
 updates:
 
   # ── GitHub Actions ────────────────────────────────────────────────────────
+  # Versioned `uses:` dependencies are tracked automatically; runner labels
+  # (macos-15) and cache-key expressions (`${{ runner.arch }}`) are not.
   - package-ecosystem: "github-actions"
     directory: "/"          # scans .github/workflows/*.yml automatically
     schedule:

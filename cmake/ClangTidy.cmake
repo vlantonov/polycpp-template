@@ -8,5 +8,9 @@ function(polycpp_enable_clang_tidy target)
   endif()
 
   find_program(CLANG_TIDY_EXECUTABLE clang-tidy REQUIRED)
-  set_target_properties(${target} PROPERTIES CXX_CLANG_TIDY "${CLANG_TIDY_EXECUTABLE};--use-color")
+  set_target_properties(
+    ${target}
+    PROPERTIES
+      CXX_CLANG_TIDY
+      "${CLANG_TIDY_EXECUTABLE};--use-color;--config-file=${CMAKE_SOURCE_DIR}/.clang-tidy")
 endfunction()
