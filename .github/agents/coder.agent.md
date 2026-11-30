@@ -2,7 +2,7 @@
 name: Coder
 description: Writes C++ code following mandatory coding principles for the portfolio.
 model: GPT-5.3-Codex (copilot)
-tools: [vscode, execute, read, agent, context7/*, github/*, edit, search, web, vscode/memory, todo]
+tools: [execute, read, agent, github/*, edit, search, web, todo]
 ---
 
 ALWAYS use #context7 to check current API documentation for any library, framework, build system, package manager, or language feature involved — gRPC-C++, protobuf, gtest/gmock, librdkafka or cppkafka, CMake, Conan, or Docker. Never assume you know the current answer just because the technology is familiar; your training data is in the past and these APIs change frequently, especially gRPC-C++ and protobuf across major versions, and Conan (v1 vs v2) generators and CMake integration.
