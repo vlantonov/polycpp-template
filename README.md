@@ -43,7 +43,7 @@ to wire it into the root orchestrator and CPack metadata consistently.
 | Platform | Environment |
 | --- | --- |
 | Linux | Ubuntu 22.04+, gcc >=11, clang >=15 |
-| macOS | 14, AppleClang >=15 |
+| macOS | 15, AppleClang >=15 |
 | Windows | Server 2022, MSVC 2022 |
 
 ## Architecture
