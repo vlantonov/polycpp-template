@@ -1,5 +1,19 @@
 include_guard(GLOBAL)
 
+set(_polycpp_debug_build OFF)
+if(NOT CMAKE_CONFIGURATION_TYPES)
+  string(TOUPPER "${CMAKE_BUILD_TYPE}" _polycpp_build_type_upper)
+  if(_polycpp_build_type_upper STREQUAL "DEBUG")
+    set(_polycpp_debug_build ON)
+  endif()
+endif()
+
+if(_polycpp_debug_build AND NOT POLYCPP_ENABLE_TSAN AND NOT POLYCPP_ENABLE_ASAN AND NOT POLYCPP_ENABLE_UBSAN)
+  message(STATUS "polycpp: Debug build detected with TSan OFF — enabling ASan and UBSan by default")
+  set(POLYCPP_ENABLE_ASAN ON)
+  set(POLYCPP_ENABLE_UBSAN ON)
+endif()
+
 if(POLYCPP_ENABLE_ASAN AND POLYCPP_ENABLE_TSAN)
   message(FATAL_ERROR "ASan and TSan are mutually exclusive")
 endif()
